@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🎓 Examen de Netiqueta · 10 preguntas</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+    <style>
+        /* ===== RESET & BASE ===== */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(145deg, #f9f3ff 0%, #e6d9f5 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem 1.5rem;
+            margin: 0;
+        }
+
+        /* ===== MAIN CONTAINER ===== */
+        .exam-wrapper {
+            max-width: 920px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.65);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 3.5rem;
+            padding: 2.8rem 3rem 3.2rem;
+            box-shadow:
+                0 30px 60px -20px rgba(45, 30, 80, 0.4),
+                0 0 0 1px rgba(255, 255, 255, 0.6) inset;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* ===== DECORATIVE BACKGROUND BLOBS ===== */
+        .exam-wrapper::before {
+            content: '';
+            position: absolute;
+            top: -20%;
+            right: -10%;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(160, 120, 255, 0.2) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .exam-wrapper::after {
+            content: '';
+            position: absolute;
+            bottom: -15%;
+            left: -10%;
+            width: 280px;
+            height: 280px;
+            background: radial-gradient(circle, rgba(255, 180, 200, 0.2) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* ===== HEADER ===== */
+        .exam-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            padding-bottom: 1.8rem;
+            border-bottom: 2px dashed rgba(100, 70, 160, 0.15);
+            position: relative;
+            z-index: 1;
+        }
+
+        .exam-header .title-group {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+        }
+
+        .exam-header h1 {
+            font-size: 2.6rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #3d2a6b, #7b4f9e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .exam-header .score-badge {
+            background: linear-gradient(135deg, #6c4a8a, #9b6fc0);
+            color: #fff;
+            font-size: 1rem;
+            font-weight: 700;
+            padding: 0.2rem 1.4rem;
+            border-radius: 60px;
+            letter-spacing: 0.3px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 4px 12px rgba(100, 70, 160, 0.25);
+            display: inline-block;
+        }
+
+        .exam-header .subhead {
+            font-size: 1.1rem;
+            color: #4f3a6b;
+            font-weight: 500;
+            margin-top: 0.5rem;
+            opacity: 0.85;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+        }
+
+        .exam-header .subhead span {
+            background: rgba(100, 70, 160, 0.08);
+            padding: 0.2rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #5a3f7a;
+            border: 1px solid rgba(100, 70, 160, 0.1);
+        }
+
+        /* ===== PROGRESS BAR ===== */
+        .progress-wrap {
+            background: rgba(100, 70, 160, 0.1);
+            border-radius: 60px;
+            height: 10px;
+            margin-bottom: 2.5rem;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            position: relative;
+            z-index: 1;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #8b6bb0, #5a3f7a, #8b6bb0);
+            background-size: 200% 100%;
+            border-radius: 60px;
+            transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+            animation: shimmer 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: 0% 0%;
+            }
+            100% {
+                background-position: 100% 0%;
+            }
+        }
+
+        .progress-text {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #4f3a6b;
+            margin-top: 0.4rem;
+            padding: 0 0.2rem;
+            opacity: 0.7;
+        }
+
+        /* ===== QUESTION BLOCK ===== */
+        .question-block {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            border-radius: 2rem;
+            padding: 1.8rem 2rem 2rem;
+            margin-bottom: 1.8rem;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 6px 20px rgba(60, 40, 100, 0.04);
+            transition: all 0.25s ease;
+            position: relative;
+            z-index: 1;
+        }
+
+        .question-block:hover {
+            border-color: rgba(155, 111, 192, 0.25);
+            box-shadow: 0 8px 28px rgba(60, 40, 100, 0.08);
+            transform: translateY(-2px);
+        }
+
+        .question-block .q-header {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 1.2rem;
+            flex-wrap: wrap;
+        }
+
+        .question-block .q-number {
+            font-weight: 700;
+            font-size: 0.75rem;
+            color: #fff;
+            background: linear-gradient(135deg, #6c4a8a, #9b6fc0);
+            padding: 0.25rem 1.1rem;
+            border-radius: 40px;
+            letter-spacing: 0.3px;
+            flex-shrink: 0;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .question-block .q-tag {
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #6c4a8a;
+            background: rgba(108, 74, 138, 0.1);
+            padding: 0.15rem 1.2rem;
+            border-radius: 40px;
+            border: 1px solid rgba(108, 74, 138, 0.15);
+        }
+
+        .question-block .q-text {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #1f1433;
+            line-height: 1.5;
+            margin-bottom: 1.2rem;
+        }
+
+        .question-block .q-scenario {
+            background: linear-gradient(135deg, rgba(108, 74, 138, 0.05), rgba(155, 111, 192, 0.05));
+            border-left: 5px solid #9b6fc0;
+            padding: 0.9rem 1.4rem;
+            border-radius: 1rem;
+            margin-bottom: 1.4rem;
+            font-style: italic;
+            color: #2d1d44;
+            font-size: 0.98rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+        }
+
+        /* ===== OPTIONS ===== */
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .options label {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.7rem 1.4rem;
+            border-radius: 1.2rem;
+            background: rgba(255, 255, 255, 0.5);
+            border: 1.5px solid transparent;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            font-size: 0.96rem;
+            color: #1f1433;
+            font-weight: 500;
+        }
+
+        .options label:hover {
+            background: rgba(108, 74, 138, 0.06);
+            border-color: rgba(108, 74, 138, 0.2);
+            transform: translateX(6px);
+        }
+
+        .options input[type="radio"] {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 1.3rem;
+            height: 1.3rem;
+            border: 2.5px solid #c9b8dc;
+            border-radius: 50%;
+            flex-shrink: 0;
+            transition: all 0.2s ease;
+            position: relative;
+            cursor: pointer;
+            background: #fff;
+        }
+
+        .options input[type="radio"]:checked {
+            border-color: #7b4f9e;
+            background: #7b4f9e;
+            box-shadow: 0 0 0 4px rgba(123, 79, 158, 0.15);
+        }
+
+        .options input[type="radio"]:checked::after {
+            content: "✓";
+            color: #fff;
+            font-size: 0.8rem;
+            font-weight: 700;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .options input[type="radio"]:focus-visible {
+            outline: 3px solid #7b4f9e;
+            outline-offset: 2px;
+        }
+
+        /* ===== BUTTONS ===== */
+        .submit-area {
+            text-align: center;
+            margin-top: 2.8rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, #5a3f7a, #8b6bb0);
+            color: #fff;
+            border: none;
+            padding: 0.9rem 3.8rem;
+            font-size: 1.2rem;
+            font-weight: 700;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            box-shadow: 0 12px 30px -8px rgba(90, 63, 122, 0.4);
+            letter-spacing: 0.4px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-submit::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 60%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 18px 36px -10px rgba(90, 63, 122, 0.5);
+            background: linear-gradient(135deg, #68498a, #9f7cc4);
+        }
+
+        .btn-submit:hover::after {
+            opacity: 1;
+        }
+
+        .btn-submit:active {
+            transform: translateY(0) scale(0.97);
+        }
+
+        .btn-submit:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none !important;
+            box-shadow: none !important;
+        }
+
+        .btn-reset {
+            background: transparent;
+            color: #4f3a6b;
+            border: 2px solid #d5c6e6;
+            padding: 0.5rem 2.2rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-reset:hover {
+            background: rgba(108, 74, 138, 0.06);
+            border-color: #7b4f9e;
+            color: #3d2a6b;
+            transform: scale(1.02);
+        }
+
+        /* ===== RESULT CARD ===== */
+        .result-card {
+            margin-top: 2.8rem;
+            padding: 2.2rem 2.5rem 2.5rem;
+            border-radius: 2.5rem;
+            background: linear-gradient(145deg, #f4edfc, #e8def5);
+            border: 1px solid rgba(155, 111, 192, 0.2);
+            text-align: center;
+            display: none;
+            animation: resultPop 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 12px 40px -12px rgba(60, 40, 100, 0.2);
+        }
+
+        .result-card.show {
+            display: block;
+        }
+
+        @keyframes resultPop {
+            0% {
+                opacity: 0;
+                transform: scale(0.92) translateY(20px);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .result-card .score-circle {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #5a3f7a, #9b6fc0);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.2rem;
+            box-shadow: 0 16px 40px -10px rgba(90, 63, 122, 0.4);
+            border: 4px solid rgba(255, 255, 255, 0.4);
+            position: relative;
+        }
+
+        .result-card .score-circle::after {
+            content: '⭐';
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            font-size: 1.8rem;
+            filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.1));
+        }
+
+        .result-card .score-number {
+            font-size: 3.2rem;
+            font-weight: 800;
+            color: #fff;
+            line-height: 1;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .result-card .score-total {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.8);
+            font-weight: 500;
+        }
+
+        .result-card .score-label {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #2d1d44;
+            margin-bottom: 0.2rem;
+        }
+
+        .result-card .score-message {
+            font-size: 1rem;
+            color: #4f3a6b;
+            opacity: 0.85;
+            max-width: 420px;
+            margin: 0.2rem auto 0.6rem;
+        }
+
+        .result-card .score-detail {
+            margin-top: 0.8rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #5a3f7a;
+            background: rgba(255, 255, 255, 0.6);
+            padding: 0.5rem 1.8rem;
+            border-radius: 60px;
+            display: inline-block;
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(4px);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 750px) {
+            .exam-wrapper {
+                padding: 1.8rem 1.5rem 2rem;
+                border-radius: 2.5rem;
+            }
+
+            .exam-header h1 {
+                font-size: 2rem;
+            }
+            .exam-header .score-badge {
+                font-size: 0.8rem;
+                padding: 0.1rem 1rem;
+            }
+
+            .question-block {
+                padding: 1.2rem 1.2rem 1.5rem;
+                border-radius: 1.5rem;
+            }
+            .question-block .q-text {
+                font-size: 1rem;
+            }
+            .options label {
+                font-size: 0.9rem;
+                padding: 0.6rem 1rem;
+            }
+            .btn-submit {
+                padding: 0.7rem 2.5rem;
+                font-size: 1rem;
+            }
+            .result-card .score-circle {
+                width: 110px;
+                height: 110px;
+            }
+            .result-card .score-number {
+                font-size: 2.6rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 1rem 0.6rem;
+            }
+            .exam-wrapper {
+                padding: 1rem 0.8rem 1.5rem;
+                border-radius: 2rem;
+            }
+            .exam-header h1 {
+                font-size: 1.6rem;
+            }
+            .exam-header .subhead {
+                font-size: 0.95rem;
+            }
+            .question-block .q-text {
+                font-size: 0.92rem;
+            }
+            .options label {
+                font-size: 0.82rem;
+                padding: 0.5rem 0.8rem;
+                gap: 0.7rem;
+            }
+            .options input[type="radio"] {
+                width: 1.1rem;
+                height: 1.1rem;
+            }
+            .btn-submit {
+                padding: 0.6rem 1.8rem;
+                font-size: 0.95rem;
+                width: 100%;
+            }
+            .result-card {
+                padding: 1.5rem 1rem 1.8rem;
+            }
+            .result-card .score-circle {
+                width: 90px;
+                height: 90px;
+            }
+            .result-card .score-number {
+                font-size: 2rem;
+            }
+            .result-card .score-label {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="exam-wrapper" role="main" aria-labelledby="exam-title">
+
+        <!-- HEADER -->
+        <header class="exam-header">
+            <div class="title-group">
+                <h1 id="exam-title">📘 Netiqueta</h1>
+                <span class="score-badge">🎯 10 pts</span>
+            </div>
+            <div class="subhead">
+                5 casos prácticos + 5 preguntas teóricas
+                <span>⏳ responde todas</span>
+            </div>
+        </header>
+
+        <!-- PROGRESS -->
+        <div class="progress-wrap" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="10">
+            <div class="progress-bar" id="progressBar" style="width:0%;"></div>
+        </div>
+        <div class="progress-text">
+            <span>Progreso</span>
+            <span id="progressCount">0 / 10</span>
+        </div>
+
+        <!-- FORM -->
+        <form id="examForm" novalidate>
+
+            <!-- ==================== CASOS (5) ==================== -->
+            <section aria-label="Casos prácticos de netiqueta">
+
+                <!-- CASO 1 -->
+                <div class="question-block" data-q="1">
+                    <div class="q-header">
+                        <span class="q-number">📩 Caso 1</span>
+                        <span class="q-tag">Correo</span>
+                    </div>
+                    <div class="q-scenario">
+                        "María envía un correo electrónico a sus compañeros de trabajo con todo el texto en MAYÚSCULAS."
+                    </div>
+                    <div class="q-text">¿Qué problema tiene esta acción según la netiqueta?</div>
+                    <div class="options">
+                        <label><input type="radio" name="q1" value="a" /> a) No tiene problema, es solo un estilo de escritura.</label>
+                        <label><input type="radio" name="q1" value="b" /> b) En internet, escribir en MAYÚSCULAS se interpreta como GRITAR.</label>
+                        <label><input type="radio" name="q1" value="c" /> c) Es más fácil de leer y se recomienda usarlo.</label>
+                        <label><input type="radio" name="q1" value="d" /> d) Solo es válido en correos informales entre amigos.</label>
+                    </div>
+                </div>
+
+                <!-- CASO 2 -->
+                <div class="question-block" data-q="2">
+                    <div class="q-header">
+                        <span class="q-number">🔒 Caso 2</span>
+                        <span class="q-tag">Privacidad</span>
+                    </div>
+                    <div class="q-scenario">
+                        "Carlos toma una captura de pantalla de una conversación privada con su amigo y la comparte en un grupo público sin permiso."
+                    </div>
+                    <div class="q-text">¿Qué norma de netiqueta está violando Carlos?</div>
+                    <div class="options">
+                        <label><input type="radio" name="q2" value="a" /> a) No está violando ninguna norma.</label>
+                        <label><input type="radio" name="q2" value="b" /> b) Está violando la privacidad y confidencialidad de la conversación.</label>
+                        <label><input type="radio" name="q2" value="c" /> c) Es aceptable si no menciona nombres explícitos.</label>
+                        <label><input type="radio" name="q2" value="d" /> d) Solo es malo si la conversación contiene información ofensiva.</label>
+                    </div>
+                </div>
+
+                <!-- CASO 3 -->
+                <div class="question-block" data-q="3">
+                    <div class="q-header">
+                        <span class="q-number">💬 Caso 3</span>
+                        <span class="q-tag">Chat</span>
+                    </div>
+                    <div class="q-scenario">
+                        "Ana envía un mensaje muy largo en un grupo de chat sin dar contexto ni presentación, y todos quedan confundidos."
+                    </div>
+                    <div class="q-text">¿Qué debería haber hecho Ana para seguir la netiqueta?</div>
+                    <div class="options">
+                        <label><input type="radio" name="q3" value="a" /> a) Enviar el mensaje igual, es responsabilidad de los demás entenderlo.</label>
+                        <label><input type="radio" name="q3" value="b" /> b) Dar un contexto breve y claro antes del mensaje principal.</label>
+                        <label><input type="radio" name="q3" value="c" /> c) Enviar el mensaje en fragmentos más pequeños sin contexto.</label>
+                        <label><input type="radio" name="q3" value="d" /> d) No enviar el mensaje y esperar a que pregunten.</label>
+                    </div>
+                </div>
+
+                <!-- CASO 4 -->
+                <div class="question-block" data-q="4">
+                    <div class="q-header">
+                        <span class="q-number">💼 Caso 4</span>
+                        <span class="q-tag">Profesional</span>
+                    </div>
+                    <div class="q-scenario">
+                        "Pedro envía un correo profesional con exceso de emojis (😀😍🎉❤️🔥) en el asunto y el cuerpo del mensaje."
+                    </div>
+                    <div class="q-text">¿Qué está haciendo mal Pedro en este contexto?</div>
+                    <div class="options">
+                        <label><input type="radio" name="q4" value="a" /> a) Nada, los emojis son siempre aceptables en cualquier comunicación.</label>
+                        <label><input type="radio" name="q4" value="b" /> b) Está usando demasiados emojis en un contexto profesional, lo cual es inapropiado.</label>
+                        <label><input type="radio" name="q4" value="c" /> c) Debería usar más emojis para ser más amigable.</label>
+                        <label><input type="radio" name="q4" value="d" /> d) Los emojis solo son problemáticos si se usan en el asunto.</label>
+                    </div>
+                </div>
+
+                <!-- CASO 5 -->
+                <div class="question-block" data-q="5">
+                    <div class="q-header">
+                        <span class="q-number">⏰ Caso 5</span>
+                        <span class="q-tag">Horarios</span>
+                    </div>
+                    <div class="q-scenario">
+                        "Lucía envía un mensaje de WhatsApp a su jefe a las 3:00 AM y se enoja porque no recibe respuesta inmediata."
+                    </div>
+                    <div class="q-text">¿Qué norma de netiqueta está ignorando Lucía?</div>
+                    <div class="options">
+                        <label><input type="radio" name="q5" value="a" /> a) No está ignorando ninguna norma, es derecho de ella enviar mensajes.</label>
+                        <label><input type="radio" name="q5" value="b" /> b) Debe respetar los horarios razonables y no exigir respuestas inmediatas.</label>
+                        <label><input type="radio" name="q5" value="c" /> c) El jefe debería responder siempre, sin importar la hora.</label>
+                        <label><input type="radio" name="q5" value="d" /> d) Es aceptable enviar mensajes a cualquier hora si son importantes.</label>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- ==================== PREGUNTAS (5) ==================== -->
+            <section aria-label="Preguntas teóricas de netiqueta">
+
+                <!-- PREGUNTA 6 -->
+                <div class="question-block" data-q="6">
+                    <div class="q-header">
+                        <span class="q-number">📖 Preg. 6</span>
+                        <span class="q-tag">Teoría</span>
+                    </div>
+                    <div class="q-text">¿Qué es la netiqueta?</div>
+                    <div class="options">
+                        <label><input type="radio" name="q6" value="a" /> a) Un tipo de etiqueta para la ropa.</label>
+                        <label><input type="radio" name="q6" value="b" /> b) Un conjunto de normas de comportamiento en entornos digitales.</label>
+                        <label><input type="radio" name="q6" value="c" /> c) Una red social para profesionales.</label>
+                        <label><input type="radio" name="q6" value="d" /> d) Un protocolo técnico de internet.</label>
+                    </div>
+                </div>
+
+                <!-- PREGUNTA 7 -->
+                <div class="question-block" data-q="7">
+                    <div class="q-header">
+                        <span class="q-number">✍️ Preg. 7</span>
+                        <span class="q-tag">Redacción</span>
+                    </div>
+                    <div class="q-text">Antes de enviar un mensaje importante, ¿qué deberías hacer según la netiqueta?</div>
+                    <div class="options">
+                        <label><input type="radio" name="q7" value="a" /> a) Enviarlo sin revisar para ser más rápido.</label>
+                        <label><input type="radio" name="q7" value="b" /> b) Revisar la ortografía, el tono y la claridad del mensaje.</label>
+                        <label><input type="radio" name="q7" value="c" /> c) Añadir muchos emojis para hacerlo más entretenido.</label>
+                        <label><input type="radio" name="q7" value="d" /> d) Escribirlo todo en mayúsculas para que se note más.</label>
+                    </div>
+                </div>
+
+                <!-- PREGUNTA 8 -->
+                <div class="question-block" data-q="8">
+                    <div class="q-header">
+                        <span class="q-number">🤝 Preg. 8</span>
+                        <span class="q-tag">Respeto</span>
+                    </div>
+                    <div class="q-text">¿Cómo debemos tratar a los demás en línea según la netiqueta?</div>
+                    <div class="options">
+                        <label><input type="radio" name="q8" value="a" /> a) Con el mismo respeto y cortesía que en la vida real.</label>
+                        <label><input type="radio" name="q8" value="b" /> b) Podemos ser más agresivos porque el anonimato nos protege.</label>
+                        <label><input type="radio" name="q8" value="c" /> c) No importa cómo los tratemos, ya que es virtual.</label>
+                        <label><input type="radio" name="q8" value="d" /> d) Solo debemos ser respetuosos con nuestros amigos cercanos.</label>
+                    </div>
+                </div>
+
+                <!-- PREGUNTA 9 -->
+                <div class="question-block" data-q="9">
+                    <div class="q-header">
+                        <span class="q-number">🔥 Preg. 9</span>
+                        <span class="q-tag">Terminología</span>
+                    </div>
+                    <div class="q-text">¿Qué significa el término "flaming" en el contexto de la netiqueta?</div>
+                    <div class="options">
+                        <label><input type="radio" name="q9" value="a" /> a) Enviar mensajes muy cortos y concisos.</label>
+                        <label><input type="radio" name="q9" value="b" /> b) Iniciar o participar en discusiones agresivas u hostiles en línea.</label>
+                        <label><input type="radio" name="q9" value="c" /> c) Compartir archivos multimedia de forma masiva.</label>
+                        <label><input type="radio" name="q9" value="d" /> d) Usar muchos colores y formatos en un mensaje.</label>
+                    </div>
+                </div>
+
+                <!-- PREGUNTA 10 -->
+                <div class="question-block" data-q="10">
+                    <div class="q-header">
+                        <span class="q-number">📝 Preg. 10</span>
+                        <span class="q-tag">Gramática</span>
+                    </div>
+                    <div class="q-text">¿Por qué es importante usar gramática y ortografía correctas en línea?</div>
+                    <div class="options">
+                        <label><input type="radio" name="q10" value="a" /> a) No es importante, la gente entiende igual.</label>
+                        <label><input type="radio" name="q10" value="b" /> b) Para parecer más inteligente y culto.</label>
+                        <label><input type="radio" name="q10" value="c" /> c) Para comunicarse de manera clara, efectiva y profesional.</label>
+                        <label><input type="radio" name="q10" value="d" /> d) Solo es importante en correos formales, no en redes sociales.</label>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- SUBMIT -->
+            <div class="submit-area">
+                <button type="button" class="btn-submit" id="submitBtn">✅ Calificar examen</button>
+                <button type="button" class="btn-reset" id="resetBtn">↻ Reiniciar</button>
+            </div>
+
+        </form>
+
+        <!-- RESULT -->
+        <div class="result-card" id="resultCard" role="status" aria-live="polite">
+            <div class="score-circle">
+                <span class="score-number" id="scoreDisplay">0</span>
+                <span class="score-total">/ 10</span>
+            </div>
+            <div class="score-label" id="scoreLabel">¡Excelente!</div>
+            <div class="score-message" id="scoreMessage">Has demostrado un gran conocimiento de netiqueta.</div>
+            <div class="score-detail" id="scoreDetail">✅ 10 respuestas correctas</div>
+        </div>
+
+    </div>
+
+    <script>
+        (function() {
+            'use strict';
+
+            // ----- CORRECT ANSWERS -----
+            const answers = {
+                q1: 'b',
+                q2: 'b',
+                q3: 'b',
+                q4: 'b',
+                q5: 'b',
+                q6: 'b',
+                q7: 'b',
+                q8: 'a',
+                q9: 'b',
+                q10: 'c'
+            };
+
+            const totalQuestions = 10;
+
+            // ----- DOM refs -----
+            const form = document.getElementById('examForm');
+            const submitBtn = document.getElementById('submitBtn');
+            const resetBtn = document.getElementById('resetBtn');
+            const resultCard = document.getElementById('resultCard');
+            const scoreDisplay = document.getElementById('scoreDisplay');
+            const scoreLabel = document.getElementById('scoreLabel');
+            const scoreMessage = document.getElementById('scoreMessage');
+            const scoreDetail = document.getElementById('scoreDetail');
+            const progressBar = document.getElementById('progressBar');
+            const progressCount = document.getElementById('progressCount');
+
+            // ----- Helper: count answered -----
+            function countAnswered() {
+                const inputs = form.querySelectorAll('input[type="radio"]:checked');
+                return inputs.length;
+            }
+
+            // ----- Update progress bar -----
+            function updateProgress() {
+                const answered = countAnswered();
+                const pct = (answered / totalQuestions) * 100;
+                progressBar.style.width = pct + '%';
+                progressBar.setAttribute('aria-valuenow', answered);
+                progressCount.textContent = `${answered} / ${totalQuestions}`;
+            }
+
+            // ----- Attach change listeners to all radios -----
+            const allRadios = form.querySelectorAll('input[type="radio"]');
+            allRadios.forEach(radio => {
+                radio.addEventListener('change', updateProgress);
+            });
+
+            // ----- Score the exam -----
+            function gradeExam() {
+                let correct = 0;
+                let total = 0;
+
+                for (const [name, correctVal] of Object.entries(answers)) {
+                    const selected = form.querySelector(`input[name="${name}"]:checked`);
+                    total++;
+                    if (selected && selected.value === correctVal) {
+                        correct++;
+                    }
+                }
+
+                return { correct, total };
+            }
+
+            // ----- Show result -----
+            function showResult() {
+                const { correct, total } = gradeExam();
+                const score = correct;
+
+                scoreDisplay.textContent = score;
+                scoreDetail.textContent = `✅ ${score} respuestas correctas de ${total}`;
+
+                // Mensaje según nota
+                let label, message;
+                if (score === 10) {
+                    label = '🌟 ¡Perfecto!';
+                    message = 'Has dominado por completo la netiqueta. ¡Felicidades!';
+                } else if (score >= 8) {
+                    label = '👏 ¡Muy bien!';
+                    message = 'Tienes un excelente conocimiento de netiqueta. Sigue así.';
+                } else if (score >= 6) {
+                    label = '📘 ¡Bien!';
+                    message = 'Conoces lo básico, pero aún hay áreas que mejorar.';
+                } else if (score >= 4) {
+                    label = '📖 En proceso';
+                    message = 'Te recomendamos repasar las normas de netiqueta.';
+                } else {
+                    label = '🔁 ¡A repasar!';
+                    message = 'Es importante conocer las normas de netiqueta. ¡Vuelve a intentarlo!';
+                }
+                scoreLabel.textContent = label;
+                scoreMessage.textContent = message;
+
+                resultCard.classList.add('show');
+
+                // Scroll al resultado
+                resultCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+
+            // ----- Submit handler -----
+            function handleSubmit() {
+                const answered = countAnswered();
+                if (answered < totalQuestions) {
+                    const missing = totalQuestions - answered;
+                    const confirmMsg = `Aún te faltan ${missing} pregunta${missing > 1 ? 's' : ''} por responder. ¿Quieres calificar de todas formas?`;
+                    if (!confirm(confirmMsg)) {
+                        return;
+                    }
+                }
+                showResult();
+                submitBtn.disabled = true;
+                submitBtn.textContent = '✅ Examen calificado';
+            }
+
+            // ----- Reset handler -----
+            function handleReset() {
+                const checked = form.querySelectorAll('input[type="radio"]:checked');
+                checked.forEach(input => input.checked = false);
+
+                resultCard.classList.remove('show');
+
+                submitBtn.disabled = false;
+                submitBtn.textContent = '✅ Calificar examen';
+
+                updateProgress();
+
+                document.querySelector('.exam-wrapper').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+
+            // ----- Event listeners -----
+            submitBtn.addEventListener('click', handleSubmit);
+            resetBtn.addEventListener('click', handleReset);
+
+            form.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' && e.target.tagName !== 'TEXTAREA') {
+                    e.preventDefault();
+                    handleSubmit();
+                }
+            });
+
+            // Inicializar progreso
+            updateProgress();
+
+            // Actualizar progreso al hacer clic en labels (por si acaso)
+            document.querySelectorAll('.options label').forEach(label => {
+                label.addEventListener('click', () => {
+                    setTimeout(updateProgress, 10);
+                });
+            });
+
+        })();
+    </script>
+
+</body>
+</html>
